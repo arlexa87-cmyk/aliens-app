@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historia - SpecieH</title>
+    <link rel="stylesheet" href="Style.css">
+    <style>
+        /* Estilos específicos para la página de historia */
+        .contenedor-historia {
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .seccion-historia {
+            margin-bottom: var(--espaciado-xl);
+        }
+
+        .titulo-seccion {
+            font-size: 2rem;
+            color: var(--color-oscuro);
+            margin-bottom: var(--espaciado-md);
+            text-align: center;
+            border-bottom: 3px solid var(--color-primario);
+            padding-bottom: var(--espaciado-md);
+        }
+
+        /* ========================================
+           CUADRO COMPARATIVO - EVOLUCIÓN DEL HOMBRE
+           ======================================== */
+
+        .cuadro-evolucion {
+            display: flex;
+            flex-direction: column;
+            gap: var(--espaciado-lg);
+            margin: var(--espaciado-xl) 0;
+        }
+
+        .etapa-evolucion {
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+            border-left: 5px solid var(--color-primario);
+            padding: var(--espaciado-lg);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .etapa-evolucion:hover {
+            transform: translateX(10px);
+            box-shadow: 0 6px 20px rgba(75, 175, 142, 0.2);
+        }
+
+        .etapa-header {
+            display: flex;
+            align-items: center;
+            gap: var(--espaciado-lg);
+            margin-bottom: var(--espaciado-md);
+        }
+
+        .icono-etapa {
+            font-size: 4rem;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .imagen-etapa {
+            width: 120px;
+            height: 120px;
+            background-color: var(--color-claro);
+            border: 2px dashed var(--color-primario);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            color: var(--color-primario);
+            text-align: center;
+            padding: var(--espaciado-sm);
+        }
+
+        .info-etapa h3 {
+            font-size: 1.5rem;
+            color: var(--color-oscuro);
+            margin-bottom: var(--espaciado-xs);
+        }
+
+        .fecha-etapa {
+            color: var(--color-secundario);
+            font-weight: 600;
+            margin-bottom: var(--espaciado-sm);
+        }
+
+        .caracteristicas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--espaciado-md);
+            margin-top: var(--espaciado-md);
+        }
+
+        .caracteristica {
+            background: white;
+            padding: var(--espaciado-md);
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        .caracteristica-titulo {
+            font-weight: 600;
+            color: var(--color-primario);
+            margin-bottom: var(--espaciado-xs);
+            font-size: 0.95rem;
+        }
+
+        .caracteristica-texto {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* ========================================
+           TABLA COMPARATIVA
+           ======================================== */
+
+        .tabla-comparativa {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin: var(--espaciado-lg) 0;
+        }
+
+        .tabla-comparativa thead {
+            background-color: var(--color-oscuro);
+            color: white;
+        }
+
+        .tabla-comparativa thead th {
+            padding: var(--espaciado-md);
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .tabla-comparativa tbody tr {
+            border-bottom: 1px solid #eee;
+            transition: all 0.3s ease;
+        }
+
+        .tabla-comparativa tbody tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .tabla-comparativa td {
+            padding: var(--espaciado-md);
+        }
+
+        .tabla-comparativa .icono-col {
+            font-size: 2rem;
+            text-align: center;
+        }
+
+        /* ========================================
+           BOTONES DE NAVEGACIÓN
+           ======================================== */
+
+        .navegacion-historia {
+            display: flex;
+            justify-content: center;
+            gap: var(--espaciado-md);
+            margin-top: var(--espaciado-xl);
+        }
+
+        /* ========================================
+           RESPONSIVE
+           ======================================== */
+
+        @media (max-width: 768px) {
+            .etapa-header {
+                flex-direction: column;
+                gap: var(--espaciado-md);
+            }
+
+            .tabla-comparativa {
+                font-size: 0.9rem;
+            }
+
+            .tabla-comparativa td, .tabla-comparativa th {
+                padding: var(--espaciado-sm);
+            }
+
+            .titulo-seccion {
+                font-size: 1.5rem;
+            }
+
+            .icono-etapa {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Elementos decorativos de fondo -->
+    <div class="elemento-decorativo decorativo-1"></div>
+    <div class="elemento-decorativo decorativo-2"></div>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div class="contenedor">
+        <div class="contenedor-historia">
+            <!-- ENCABEZADO -->
+            <header>
+                <h1>La Evolución del Hombre</h1>
+                <p class="subtitulo">Descubre cómo nuestra especie ha evolucionado a lo largo de millones de años</p>
+            </header>
+
+            <!-- CONTENIDO PRINCIPAL -->
+            <main>
+                <!-- INTRODUCCIÓN -->
+                <section class="seccion-historia">
+                    <p class="descripcion" style="max-width: 100%;">
+                        La evolución humana es el proceso mediante el cual los seres humanos modernos descienden 
+                        de antepasados comunes con otros primates. Este viaje fascinante abarcó millones de años 
+                        y estuvo marcado por cambios significativos en nuestra estructura física, capacidades mentales 
+                        y comportamiento social.
+                    </p>
+                </section>
+
+                <!-- CUADRO COMPARATIVO: ETAPAS DE EVOLUCIÓN -->
+                <section class="seccion-historia">
+                    <h2 class="titulo-seccion">📜 Etapas de la Evolución Humana</h2>
+                    
+                    <div class="cuadro-evolucion">
+                        <!-- ETAPA 1: AUSTRALOPITHECUS -->
+                        <div class="etapa-evolucion">
+                            <div class="etapa-header">
+                                <div class="icono-etapa">🐵</div>
+                                <div class="imagen-etapa">
+                                    <!-- REEMPLAZAR CON IMAGEN: Imagenes/australopithecus.jpg -->
+                                    Espacio para imagen
+                                </div>
+                                <div class="info-etapa">
+                                    <h3>Australopithecus</h3>
+                                    <p class="fecha-etapa">⏰ Hace 4-2 millones de años</p>
+                                    <p><strong>Ubicación:</strong> África</p>
+                                </div>
+                            </div>
+                            <div class="caracteristicas">
+                                <div class="caracteristica">
+                                    <div class="caracteristica-titulo">🧠 Cerebro</div>
+                                    <div class="caracteristica-texto">Volumen craneal: 400-500 cc</div>
+                                </div>
+                                <div class="caracteristica">
+                                    <div class="caracteristica-titulo">🚶 Bipedismo</div>
+                                    <div class="caracteristica-texto">Comenzaba a caminar erguido</div>
+                                </div>
+                                <div class="caracteristica">
+                                    <div class="caracteristica-titulo">🦷 Dientes</div>
+                                    <div class="caracteristica-texto">Dieta omnívora</div>
+                                </div>
+                                <div class="caracteristica">
+                                    <div class="caracteristica-titulo">🔧 Herramientas</div>
+                                    <div class="caracteristica-texto">Sin herramientas</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ETAPA 2: HOMO HABILIS -->
+                        <div class="etapa-evolucion">
+                            <div class="etapa-header">
+                                <div class="icono-etapa">🦍</div>
+                                <div class="imagen-etapa">
+                                    <!-- REEMPLAZAR CON IMAGEN: Imagenes/homo_habilis.jpg -->
+                                    Espacio para imagen
+                                </div>
+                                <div class="info-etapa">
+                                    <h3>Homo Habilis</h3>
+                                    <p class="fecha-etapa">⏰ Hace 2.5-1.6 millones de años</p>
+                                    <p><strong>Ubicación:</strong> África Oriental</p>
+                                </div>
+                            </div>
+                            <div class="caracteristicas">
+                                <div class="caracteristica">
+                                    <div class="caracteristica-titulo">🧠 Cerebro</div>
+                                    <div class="caracteristica-texto">Volumen craneal: 600-700 cc</div>
+                                </div>
+                                <div class="caracteristica">
+                                    <div class="caracteristica-titulo">🚶 Bipedismo</div>
+                                    <div class="caracteristica-texto">Plenamente bipedal</div>
+                                </div>
+                                <div class="caracteristica">
+                                    <div class="caracteristica-titulo">💪 Fuerza</div>
+                                    <div class="caracteristica-texto">Brazos más cortos y fuertes</div>
+                                </div>
+                                <div class="caracteristica">
+                                    <div class="caracteristica-titulo">🔧 Herramientas</div>
+                                    <div class="caracteristica-texto">Primeras herramientas de piedra</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ETAPA 3: HOMO ERECTUS -->
+                        <div class="etapa-evolucion">
+                            <div class="etapa-header">
+                                <div class="icono-etapa">👤</div>
+                                <div class="imagen-etapa">
+                                    <!-- REEMPLAZAR CON IMAGEN: Imagenes/homo_erectus.jpg -->
+                                    Espacio para imagen
+                                </div>
+                                <div class="info-etapa">
+                                    <h3>Homo Erectus</h3>
+                                    <p class="fecha-etapa">⏰ Hace 1.9-0.1 millones de años</p>
+                                    <p><strong>Ubicación:</strong> África, Asia y Europa</p>
+                                </div>
+                            </div>
+                            <div class="caracteristicas">
+                                <div class="caracteristica">
+                                    <div class="caracteristica-titulo">🧠 Cerebro</div>
+                                    <div class="caracteristica-texto">Volumen craneal: 900-1.100 cc</div>
+                                </div>
+                                <div class="caracteristica">
+                                    <div class="caracteristica-titulo">📏 Altura</div>
+                                    <div class="caracteristica-texto">Altura: 1.5-1.8 metros</div>
+                                </div>
+                                <div class="caracteristica">
+                                    <div class="caracteristica-titulo">🔥 Fuego</div>
+                                    <div class="caracteristica-texto">Uso del fuego</div>
+                                </div>
+                                <div class="caracteristica">
+                                    <div class="caracteristica-titulo">🏠 Vivienda</div>
+                                    <div class="caracteristica-texto">Refugios primitivos</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ETAPA 4: HOMO NEANDERTHALENSIS -->
+                        <div class="etapa-evolucion">
+                            <div class="etapa-header">
+                                <div class="icono-etapa">👨</div>
+                                <div class="imagen-etapa">
+                                    <!-- REEMPLAZAR CON IMAGEN: Imagenes/homo_neanderthal.jpg -->
+                                    Espacio para imagen
+                                </div>
+                                <div class="info-etapa">
+                                    <h3>Homo Neanderthalensis</h3>
+                                    <p class="fecha-etapa">⏰ Hace 400.000-40.000 años</p>
+                                    <p><strong>Ubicación:</strong> Europa y Oriente Próximo</p>
+                                </div>
+                            </div>
+                            <div class="caracteristicas">
+                                <div class="caracteristica">
+                                    <div class="caracteristica-titulo">🧠 Cerebro</div>
+                                    <div class="caracteristica-texto">Volumen craneal: ~1.500 cc</div>
+                                </div>
+                                <div class="caracteristica">
+                                    <div class="caracteristica-titulo">❄️ Adaptación</div>
+                                    <div class="caracteristica-texto">Adaptado al clima frío</div>
+                                </div>
+                                <div class="caracteristica">
+                                    <div class="caracteristica-titulo">🏥 Cuidado</div>
+                                    <div class="caracteristica-texto">Cuidaban a los enfermos</div>
+                                </div>
+                                <div class="caracteristica">
+                                    <div class="caracteristica-titulo">🎨 Arte</div>
+                                    <div class="caracteristica-texto">Primeras expresiones artísticas</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ETAPA 5: HOMO SAPIENS -->
+                        <div class="etapa-evolucion" style="border-left-color: var(--color-secundario);">
+                            <div class="etapa-header">
+                                <div class="icono-etapa">🧑</div>
+                                <div class="imagen-etapa">
+                                    <!-- REEMPLAZAR CON IMAGEN: Imagenes/homo_sapiens.jpg -->
+                                    Espacio para imagen
+                                </div>
+                                <div class="info-etapa">
+                                    <h3>Homo Sapiens (Nosotros)</h3>
+                                    <p class="fecha-etapa">⏰ Hace 300.000 años - Presente</p>
+                                    <p><strong>Ubicación:</strong> Todo el mundo</p>
+                                </div>
+                            </div>
+                            <div class="caracteristicas">
+                                <div class="caracteristica">
+                                    <div class="caracteristica-titulo">🧠 Cerebro</div>
+                                    <div class="caracteristica-texto">Volumen craneal: ~1.400 cc</div>
+                                </div>
+                                <div class="caracteristica">
+                                    <div class="caracteristica-titulo">💬 Lenguaje</div>
+                                    <div class="caracteristica-texto">Lenguaje hablado complejo</div>
+                                </div>
+                                <div class="caracteristica">
+                                    <div class="caracteristica-titulo">🎓 Inteligencia</div>
+                                    <div class="caracteristica-texto">Pensamiento abstracto</div>
+                                </div>
+                                <div class="caracteristica">
+                                    <div class="caracteristica-titulo">📚 Cultura</div>
+                                    <div class="caracteristica-texto">Creación de civilizaciones</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TABLA COMPARATIVA RESUMIDA -->
+                <section class="seccion-historia">
+                    <h2 class="titulo-seccion">📊 Tabla Comparativa Rápida</h2>
+                    <table class="tabla-comparativa">
+                        <thead>
+                            <tr>
+                                <th>Especie</th>
+                                <th class="icono-col">Icono</th>
+                                <th>Período</th>
+                                <th>Cerebro (cc)</th>
+                                <th>Característica Principal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Australopithecus</strong></td>
+                                <td class="icono-col">🐵</td>
+                                <td>4-2 M.A.</td>
+                                <td>400-500</td>
+                                <td>Bipedismo inicial</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Homo Habilis</strong></td>
+                                <td class="icono-col">🦍</td>
+                                <td>2.5-1.6 M.A.</td>
+                                <td>600-700</td>
+                                <td>Primeras herramientas</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Homo Erectus</strong></td>
+                                <td class="icono-col">👤</td>
+                                <td>1.9 M.A.-100k.A.</td>
+                                <td>900-1.100</td>
+                                <td>Uso del fuego</td>
+                            </tr>
+                            <tr>
+                                <td><strong>H. Neanderthalensis</strong></td>
+                                <td class="icono-col">👨</td>
+                                <td>400k-40k.A.</td>
+                                <td>~1.500</td>
+                                <td>Adaptación al frío</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Homo Sapiens</strong></td>
+                                <td class="icono-col">🧑</td>
+                                <td>300k.A.-Presente</td>
+                                <td>~1.400</td>
+                                <td>Lenguaje y cultura</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- NAVEGACIÓN INFERIOR -->
+                <nav class="navegacion-historia">
+                    <button class="boton boton-volver" onclick="volverAlInicio()">
+                        ← Volver al Inicio
+                    </button>
+                </nav>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        function volverAlInicio() {
+            // Si esta página se usa dentro de Index.html, descomenta la siguiente línea:
+            // mostrarPantalla('seleccionar-materia');
+            
+            // Si es un archivo independiente:
+            window.location.href = 'Index.html';
+        }
+    </script>
+</body>
+</html>

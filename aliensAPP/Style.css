@@ -1,0 +1,286 @@
+:root {
+            /* Colores de la marca */
+            --color-primario: #4BAF8E;        /* Verde azulado */
+            --color-secundario: #C97E63;      /* Terracota */
+            --color-oscuro: #1C4C73;          /* Azul oscuro */
+            --color-claro: #F2E9D0;           /* Beige */
+            
+            /* Espaciado */
+            --espaciado-xs: 0.5rem;
+            --espaciado-sm: 1rem;
+            --espaciado-md: 1.5rem;
+            --espaciado-lg: 2rem;
+            --espaciado-xl: 3rem;
+            
+            /* Tipografía */
+            --fuente-principal: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --tamaño-h1: 3rem;
+            --tamaño-h2: 2rem;
+            --tamaño-body: 1.1rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--fuente-principal);
+            background-color: var(--color-claro);
+            color: var(--color-oscuro);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        /* ========================================
+           CONTENEDOR PRINCIPAL
+           ======================================== */
+
+        .contenedor {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--espaciado-lg);
+        }
+
+        /* Pantalla oculta por defecto */
+        .pantalla {
+            display: none;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        /* Pantalla activa visible */
+        .pantalla.activa {
+            display: flex;
+            flex-direction: column;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========================================
+           ENCABEZADO Y LOGO
+           ======================================== */
+
+        header {
+            text-align: center;
+            margin-bottom: var(--espaciado-xl);
+        }
+
+        .logo {
+            font-size: 3.5rem;
+            margin-bottom: var(--espaciado-sm);
+        }
+
+        h1 {
+            font-size: var(--tamaño-h1);
+            color: var(--color-oscuro);
+            margin-bottom: var(--espaciado-md);
+            font-weight: 700;
+        }
+
+        .subtitulo {
+            font-size: 1.3rem;
+            color: var(--color-secundario);
+            margin-bottom: var(--espaciado-md);
+            font-weight: 300;
+        }
+
+        .descripcion {
+            font-size: 1.05rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto var(--espaciado-lg);
+            line-height: 1.7;
+        }
+
+        /* ========================================
+           BOTONES
+           ======================================== */
+
+        .boton {
+            display: inline-block;
+            padding: var(--espaciado-md) var(--espaciado-lg);
+            background-color: var(--color-primario);
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(75, 175, 142, 0.3);
+            margin: var(--espaciado-sm);
+        }
+
+        .boton:hover {
+            background-color: var(--color-oscuro);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(28, 76, 115, 0.4);
+        }
+
+        .boton:active {
+            transform: translateY(-1px);
+        }
+
+        .boton-secundario {
+            background-color: var(--color-secundario);
+            box-shadow: 0 4px 15px rgba(201, 126, 99, 0.3);
+        }
+
+        .boton-secundario:hover {
+            background-color: #b06b52;
+        }
+
+        /* ========================================
+           GRID DE MATERIAS
+           ======================================== */
+
+        .grid-materias {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--espaciado-md);
+            margin: var(--espaciado-lg) 0;
+            width: 100%;
+        }
+
+        .tarjeta-materia {
+            background: white;
+            padding: var(--espaciado-lg);
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .tarjeta-materia:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-primario);
+            box-shadow: 0 8px 20px rgba(75, 175, 142, 0.2);
+        }
+
+        .icono-materia {
+            font-size: 3rem;
+            margin-bottom: var(--espaciado-md);
+        }
+
+        .nombre-materia {
+            font-size: 1.3rem;
+            color: var(--color-oscuro);
+            font-weight: 600;
+            margin-bottom: var(--espaciado-sm);
+        }
+
+        .descrip-materia {
+            font-size: 0.95rem;
+            color: #888;
+            line-height: 1.5;
+        }
+
+        /* ========================================
+           NAVEGACIÓN INFERIOR
+           ======================================== */
+
+        .navegacion {
+            display: flex;
+            justify-content: center;
+            gap: var(--espaciado-md);
+            margin-top: var(--espaciado-xl);
+            flex-wrap: wrap;
+        }
+
+        .boton-volver {
+            background-color: #999;
+            box-shadow: 0 4px 15px rgba(153, 153, 153, 0.3);
+        }
+
+        .boton-volver:hover {
+            background-color: #777;
+        }
+
+        /* ========================================
+           ELEMENTO DECORATIVO
+           ======================================== */
+
+        .elemento-decorativo {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+        }
+
+        .decorativo-1 {
+            width: 300px;
+            height: 300px;
+            background-color: var(--color-primario);
+            top: -50px;
+            right: -50px;
+        }
+
+        .decorativo-2 {
+            width: 200px;
+            height: 200px;
+            background-color: var(--color-secundario);
+            bottom: -30px;
+            left: -30px;
+        }
+
+        /* ========================================
+           RESPONSIVE DESIGN
+           ======================================== */
+
+        @media (max-width: 768px) {
+            :root {
+                --tamaño-h1: 2.2rem;
+                --tamaño-h2: 1.5rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .grid-materias {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+
+            .boton {
+                padding: var(--espaciado-md) var(--espaciado-md);
+                font-size: 1rem;
+            }
+
+            .navegacion {
+                gap: var(--espaciado-sm);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .contenedor {
+                padding: var(--espaciado-md);
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .grid-materias {
+                grid-template-columns: 1fr;
+            }
+
+            .subtitulo {
+                font-size: 1.1rem;
+            }
+        }

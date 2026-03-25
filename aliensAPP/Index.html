@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpecieH - Plataforma Educativa</title>
+    <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+    <!-- Elementos decorativos de fondo -->
+    <div class="elemento-decorativo decorativo-1"></div>
+    <div class="elemento-decorativo decorativo-2"></div>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div class="contenedor">
+        
+        <!-- ========================================
+             PANTALLA 1: INICIO
+             ======================================== -->
+        <section id="pantalla-inicio" class="pantalla activa">
+            <header>
+                <!-- Logo de la aplicación -->
+                <div class="logo">
+                    <img src="Imagenes/SpecieH.svg" alt="">
+                </div>
+                <h1>SpecieH</h1>
+                <p class="subtitulo">Tu plataforma de aprendizaje educativo</p>
+            </header>
+
+            <!-- Contenido principal de la pantalla de inicio -->
+            <main>
+                <p class="descripcion">
+                    Bienvenido a SpecieH, una plataforma interactiva diseñada para potenciar 
+                    tu aprendizaje a través de diferentes disciplinas. Selecciona tu área 
+                    de interés y comienza tu viaje educativo hoy mismo.
+                </p>
+
+                <!-- Botón principal para comenzar -->
+                <div style="text-align: center;">
+                    <button class="boton" onclick="mostrarPantalla('seleccionar-materia')">
+                        Comenzar
+                    </button>
+                </div>
+            </main>
+        </section>
+
+        <!-- ========================================
+             PANTALLA 2: SELECCIONAR MATERIA
+             ======================================== -->
+        <section id="pantalla-seleccionar-materia" class="pantalla">
+            <header>
+                <h1>Selecciona tu Materia</h1>
+                <p class="subtitulo">¿Por qué área te gustaría comenzar?</p>
+            </header>
+
+            <!-- Grid de materias disponibles -->
+            <main>
+                <article class="grid-materias" id="grid-materias">
+                    <!-- HISTORIA -->
+                    <a href="historia.html">
+                        <div class="tarjeta-materia" onclick="selectarMateria('historia')">
+                        <div class="icono-materia">📚</div>
+                    </a>
+                    
+                        <h2 class="nombre-materia">Historia</h2>
+                        <p class="descrip-materia">Explora eventos, civilizaciones y épocas fascinantes</p>
+                    </div>
+
+                    <!-- MATEMÁTICAS -->
+                    <a href="matemáticas.html">
+                        <div class="tarjeta-materia" onclick="selectarMateria('matematicas')">
+                            <div class="icono-materia">🔢</div>
+                            <h2 class="nombre-materia">Matemáticas</h2>
+                            <p class="descrip-materia">Análisis de datos y gráficas ambientales</p>
+                        </div>
+                    </a>
+
+                    <!-- GEOGRAFÍA -->
+                    <div class="tarjeta-materia" onclick="selectarMateria('geografia')">
+                        <div class="icono-materia">🗺️</div>
+                        <h2 class="nombre-materia">Geografía</h2>
+                        <a href="geografía.html"><p class="descrip-materia">Descubre continentes, países y paisajes</p></a>
+                        
+                    </div>
+
+                    <!-- FLORA Y FAUNA -->
+                    <div class="tarjeta-materia" onclick="selectarMateria('flora_fauna')">
+                        <div class="icono-materia">🌿</div>
+                        <h2 class="nombre-materia">Flora y fauna</h2>
+                        <p class="descrip-materia">Aprende sobre la biodiversidad del planeta</p>
+                    </div>
+
+                    <!-- IDIOMAS -->
+                    <div class="tarjeta-materia" onclick="selectarMateria('idiomas')">
+                        <div class="icono-materia">🌐</div>
+                        <h2 class="nombre-materia">Idiomas</h2>
+                        <p class="descrip-materia">Domina nuevas lenguas y culturas</p>
+                    </div>
+                </article>
+
+                <!-- Navegación inferior -->
+                <nav class="navegacion">
+                    <button class="boton boton-volver" onclick="mostrarPantalla('inicio')">
+                        ← Volver
+                    </button>
+                </nav>
+            </main>
+        </section>
+
+    </div>
+
+    <!-- ========================================
+         JAVASCRIPT: LÓGICA DE NAVEGACIÓN
+         ======================================== -->
+    <script>
+        // Función para cambiar entre pantallas
+        // Parámetro: idPantalla = id de la pantalla a mostrar
+        // PUNTO DE INTEGRACIÓN: Aquí es donde puedes conectar más pantallas
+        function mostrarPantalla(idPantalla) {
+            // Obtener todas las pantallas
+            const pantallas = document.querySelectorAll('.pantalla');
+            
+            // Ocultar todas las pantallas
+            pantallas.forEach(pantalla => {
+                pantalla.classList.remove('activa');
+            });
+            
+            // Mostrar la pantalla seleccionada
+            const pantallaNueva = document.getElementById('pantalla-' + idPantalla);
+            if (pantallaNueva) {
+                pantallaNueva.classList.add('activa');
+            }
+        }
+
+        // Función para seleccionar una materia
+        // Parámetro: nombreMateria = identificador de la materia seleccionada
+        // PUNTO DE INTEGRACIÓN: Aquí es donde conectarías la pantalla de contenido de cada materia
+        function selectarMateria(nombreMateria) {
+            // Aquí puedes guardar la materia seleccionada en sessionStorage o localStorage
+            sessionStorage.setItem('materiaSeleccionada', nombreMateria);
+            
+            // Log para verificar la selección
+            console.log('Materia seleccionada:', nombreMateria);
+            
+            // SIGUIENTE PASO: Crea una pantalla "pantalla-contenido-" + nombreMateria
+            // Ejemplo: para historia: "pantalla-contenido-historia"
+            // Y luego descomenta la siguiente línea:
+            // mostrarPantalla('contenido-' + nombreMateria);
+            
+            // Por ahora, mostraremos un mensaje de confirmación
+            alert('Has seleccionado: ' + nombreMateria.toUpperCase() + 
+                  '\n\nAquí conectarías la pantalla de contenido de esta materia.');
+        }
+
+        // Función para inicializar la aplicación
+        // Se ejecuta cuando carga la página
+        function inicializarApp() {
+            console.log('SpecieH - Aplicación iniciada');
+            // Aquí puedes agregar lógica adicional de inicialización
+        }
+
+        // Ejecutar la inicialización cuando carga el documento
+        document.addEventListener('DOMContentLoaded', inicializarApp);
+    </script>
+</body>
+</html>
